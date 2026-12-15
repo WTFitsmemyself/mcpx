@@ -126,6 +126,8 @@ func FromServerConfig(sc config.ServerConfig) Config {
 }
 
 // A reload only needs a new child if its spawn settings or reply cap change.
+// TestSameSpawnCoversEveryConfigField fails when a Config field is neither
+// compared here nor listed as deliberately ignored, so decide new fields.
 func (c *Config) sameSpawn(other *Config) bool {
 	return c.Command == other.Command && slices.Equal(c.Args, other.Args) &&
 		maps.Equal(c.Env, other.Env) && c.CleanEnv == other.CleanEnv &&
